@@ -13,7 +13,7 @@ export function matchRequirements(requirements: Requirement[], cvText: string, c
       return {
         requirement,
         foundInCv: cvYears >= needed,
-        evidence: cvYears > 0 ? `Calculo unos ${cvYears} años según las fechas de tu CV` : undefined,
+        cvYears: cvYears > 0 ? cvYears : undefined,
         cvScore: Math.min(cvYears / needed, 1),
       }
     }

@@ -91,6 +91,45 @@ p {
   margin-bottom: 24px;
 }
 
+.app-header {
+  position: relative;
+}
+
+.lang-switch {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.lang-switch button {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.lang-switch button.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .lang-switch {
+    position: static;
+    width: fit-content;
+    margin: 0 auto 12px;
+  }
+}
+
 .app-header h1 {
   font-size: 2rem;
 }
@@ -274,6 +313,15 @@ button:focus-visible {
 
 .actions .primary:only-child {
   margin-left: auto;
+}
+
+@media (max-width: 600px) {
+  .actions {
+    flex-direction: column-reverse;
+  }
+  .actions .btn {
+    white-space: normal;
+  }
 }
 
 .btn {

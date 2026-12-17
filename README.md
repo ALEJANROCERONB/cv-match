@@ -4,6 +4,10 @@ App web (Vue 3 + Vite + TypeScript) que compara tu CV con una oferta de trabajo,
 
 **Sin IA y sin servidor**: todo se procesa en el navegador con un diccionario de habilidades y reglas.
 
+**Español e inglés**: la interfaz se puede cambiar de idioma (ES / EN) y analiza CV y ofertas escritos en cualquiera de los dos.
+
+> **EN** — Web app (Vue 3 + Vite + TypeScript) that compares your CV with a job offer, asks about anything your CV doesn't make clear and calculates a match percentage. No AI, no server: everything runs in the browser. Available in English and Spanish, and it analyzes CVs and job offers written in either language.
+
 ## Uso
 
 ```bash
@@ -23,7 +27,7 @@ npm run build    # comprueba tipos y genera dist/
 
 ```
 src/logic/        TypeScript puro, sin dependencia de Vue
-  skills.ts       diccionario de habilidades y sinónimos (amplíalo aquí)
+  skills.ts       diccionario de habilidades y sinónimos ES/EN (amplíalo aquí)
   jobParser.ts    detecta requisitos en la oferta
   cvParser.ts     estima los años de experiencia del CV
   matcher.ts      compara requisitos con el CV
@@ -31,4 +35,5 @@ src/logic/        TypeScript puro, sin dependencia de Vue
   scoring.ts      calcula el porcentaje y las recomendaciones
   fileReader.ts   lee PDF (pdfjs-dist) y DOCX (mammoth)
 src/components/   un componente por paso
+src/i18n/         traducciones (es.ts, en.ts) con vue-i18n
 ```

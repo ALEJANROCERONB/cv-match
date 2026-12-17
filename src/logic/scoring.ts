@@ -1,4 +1,4 @@
-import type { Answers, MatchResult, Question, ScoreSummary, ScoredItem } from './types'
+import type { Answers, MatchResult, Question, ScoreSummary, ScoredItem, Skill } from './types'
 
 /** Peso de cada requisito: los obligatorios cuentan el doble. */
 export const WEIGHTS = { obligatorio: 2, deseable: 1 } as const
@@ -37,17 +37,22 @@ export function computeScore(matches: MatchResult[], questions: Question[], answ
   }
 }
 
-export function verdict(percent: number): { title: string; text: string; tone: 'good' | 'ok' | 'warn' | 'bad' } {
-  if (percent >= 80) return { title: 'Muy compatible', text: 'Cumples casi todo lo que piden. Aplica con confianza.', tone: 'good' }
-  if (percent >= 60) return { title: 'Compatible', text: 'Encajas bien. Refuerza en el CV los puntos que faltan.', tone: 'ok' }
-  if (percent >= 40)
-    return { title: 'Compatibilidad parcial', text: 'Cumples una parte. Puede valer la pena aplicar si los huecos no son obligatorios.', tone: 'warn' }
-  return { title: 'Baja compatibilidad', text: 'Te faltan varios requisitos clave para este puesto.', tone: 'bad' }
+export type Tone = 'good' | 'ok' | 'warn' | 'bad'
+
+/** Conclusión según el porcentaje. Los textos están en i18n: verdict.<tono>. */
+export function verdict(percent: number): Tone {
+  if (percent >= 80) return 'good'
+  if (percent >= 60) return 'ok'
+  if (percent >= 40) return 'warn'
+  return 'bad'
 }
 
 export interface Advice {
   kind: 'add' | 'gap' | 'info'
-  text: string
+  key: string
+  /** Habilidad a la que se refiere, si la hay (su nombre se traduce al mostrarla). */
+  skill?: Skill
+  params?: Record<string, number>
 }
 
 export function buildAdvice(summary: ScoreSummary): Advice[] {
@@ -55,20 +60,17 @@ export function buildAdvice(summary: ScoreSummary): Advice[] {
   for (const it of summary.items) {
     const { requirement: r, foundInCv } = it.match
     if (!foundInCv && it.answered && it.score >= 0.5 && r.skill.category !== 'experiencia') {
-      advice.push({ kind: 'add', text: `Añade «${r.skill.label}» a tu CV: dices tener experiencia, pero no aparece y muchos filtros buscan esa palabra.` })
+      advice.push({ kind: 'add', key: 'advice.add', skill: r.skill })
     }
   }
   for (const it of summary.items) {
     const r = it.match.requirement
     if (r.importance === 'obligatorio' && it.score < 0.5 && (it.answered || !it.question)) {
-      advice.push({ kind: 'gap', text: `Requisito obligatorio flojo: «${r.skill.label}». Es lo primero que conviene reforzar.` })
+      advice.push({ kind: 'gap', key: 'advice.gap', skill: r.skill })
     }
   }
   if (summary.pendingQuestions > 0) {
-    advice.push({
-      kind: 'info',
-      text: `Tienes ${summary.pendingQuestions} pregunta(s) sin responder: cuentan como no cumplidas. Respóndelas para un resultado más preciso.`,
-    })
+    advice.push({ kind: 'info', key: 'advice.pending', params: { n: summary.pendingQuestions } })
   }
   return advice
 }

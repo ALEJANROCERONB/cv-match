@@ -11,8 +11,11 @@ import { buildQuestions } from './logic/questions'
 import { computeScore } from './logic/scoring'
 import { getAllSkills } from './logic/skills'
 import type { Answers, Requirement } from './logic/types'
+import { LOCALES, setLocale, type Locale } from './i18n'
+import { useText } from './i18n/useText'
 
-const STEPS = ['CV y oferta', 'Requisitos', 'Preguntas', 'Resultado'] as const
+const { t, locale } = useText()
+const steps = computed(() => [0, 1, 2, 3].map((i) => t(`steps[${i}]`)))
 const step = ref(0)
 
 const cvText = ref('')
@@ -50,13 +53,25 @@ function canOpen(i: number): boolean {
 
 <template>
   <header class="app-header">
-    <h1><span class="logo">◎</span> CV Match</h1>
-    <p>Compara tu CV con una oferta de trabajo y descubre tu porcentaje de compatibilidad.</p>
+    <div class="lang-switch" role="group" :aria-label="t('app.language')">
+      <button
+        v-for="l in LOCALES"
+        :key="l"
+        type="button"
+        :class="{ active: locale === l }"
+        :aria-pressed="locale === l"
+        @click="setLocale(l as Locale)"
+      >
+        {{ l.toUpperCase() }}
+      </button>
+    </div>
+    <h1><span class="logo">◎</span> {{ t('app.title') }}</h1>
+    <p>{{ t('app.subtitle') }}</p>
   </header>
 
-  <nav class="stepper" aria-label="Pasos">
+  <nav class="stepper" :aria-label="t('stepsLabel')">
     <button
-      v-for="(label, i) in STEPS"
+      v-for="(label, i) in steps"
       :key="label"
       type="button"
       :class="['step', { active: step === i, done: step > i }]"
@@ -84,5 +99,5 @@ function canOpen(i: number): boolean {
     <StepResult v-else :summary="summary" @back="go(2)" @restart="restart" />
   </main>
 
-  <footer class="app-footer">Funciona sin IA y sin servidor: diccionario de habilidades + reglas.</footer>
+  <footer class="app-footer">{{ t('app.footer') }}</footer>
 </template>

@@ -1,6 +1,6 @@
-// Datos ficticios para probar la app sin subir un CV real.
+// Datos ficticios para probar la app sin subir un CV real, en español e inglés.
 
-export const SAMPLE_CV = `Laura Gómez
+const CV_ES = `Laura Gómez
 Desarrolladora Frontend
 
 Perfil
@@ -27,7 +27,7 @@ Proyectos personales
 Idiomas
 Español nativo. Inglés intermedio (B1).`
 
-export const SAMPLE_JOB = `Desarrollador/a Frontend Vue — Remoto
+const JOB_ES = `Desarrollador/a Frontend Vue — Remoto
 
 Buscamos una persona para unirse a nuestro equipo de producto.
 
@@ -49,3 +49,53 @@ Se valorará:
 Ofrecemos:
 - Contrato indefinido y 100% remoto.
 - Formación en AWS a cargo de la empresa.`
+
+const CV_EN = `Daniel Price
+Frontend Developer
+
+Summary
+Frontend developer building web interfaces with React and JavaScript. Collaborative, curious and focused on clean code.
+
+Experience
+Frontend Developer — Northwind Apps
+Jan 2021 - Present
+- Built a customer dashboard with React, TypeScript and Redux.
+- Integrated REST APIs and wrote unit tests with Jest.
+- Version control with Git; participated in code reviews.
+
+Web Developer Intern — Bright Studio
+Jun 2020 - Dec 2020
+- Landing pages with HTML, CSS and JavaScript.
+
+Education
+BSc in Computer Science
+
+Languages
+English (native). Spanish (conversational).`
+
+const JOB_EN = `Senior Frontend Engineer (React) — Remote
+
+About us
+We are a fast-growing fintech with offices in Berlin and Madrid.
+
+Requirements:
+- 5+ years of experience in frontend development.
+- 3+ years of experience with React.
+- Strong TypeScript skills.
+- Experience with REST APIs and GraphQL.
+- Fluent Spanish to work with our Madrid team.
+- Excellent communication skills.
+
+Nice to have:
+- Experience with Next.js.
+- Docker and CI/CD pipelines.
+- Accessibility (WCAG) knowledge.
+
+What we offer:
+- Fully remote, flexible hours.
+- Learning budget for AWS certifications.`
+
+export const SAMPLES = {
+  es: { cv: CV_ES, job: JOB_ES },
+  en: { cv: CV_EN, job: JOB_EN },
+} as const

@@ -1,14 +1,18 @@
 import { basicNormalize } from './text'
 
-const MONTHS =
-  'ene|enero|feb|febrero|mar|marzo|abr|abril|may|mayo|jun|junio|jul|julio|ago|agosto|sep|sept|septiembre|oct|octubre|nov|noviembre|dic|diciembre|jan|january|apr|april|aug|august|dec|december'
-const ONGOING = 'actualidad|actual|presente|hoy|la fecha|now|present|current'
+// Meses en español e inglés, completos o abreviados (los largos primero).
+const MONTHS = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+  'january', 'february', 'march', 'april', 'june', 'july', 'august', 'september', 'october', 'november', 'december',
+  'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'sep', 'oct', 'nov', 'dic', 'jan', 'apr', 'aug', 'dec',
+].join('|')
+const ONGOING = 'actualidad|actual|presente|hoy|la fecha|now|present|current|today|date'
 
 const RANGE_RE = new RegExp(
   `((?:19|20)\\d{2})\\s*(?:-|–|—|/|\\ba\\b|\\bal\\b|hasta|to)\\s*(?:(?:${MONTHS})\\.?\\s+(?:de\\s+|del\\s+)?)?((?:19|20)\\d{2}|${ONGOING})`,
   'g',
 )
-const EXPLICIT_RE = /(\d{1,2})\s*\+?\s*(?:anos|years)\s+(?:de\s+)?(?:experiencia|experience)/g
+const EXPLICIT_RE = /(\d{1,2})\s*\+?\s*(?:anos|years)\s+(?:de\s+|of\s+)?(?:experiencia|experience)/g
 
 /**
  * Calcula de forma aproximada los años de experiencia del CV:

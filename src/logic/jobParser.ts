@@ -2,22 +2,24 @@ import { findLevel } from './levels'
 import { containsAlias, toSegments, truncate } from './text'
 import type { Importance, Requirement, Skill } from './types'
 
+// Palabras en español e inglés (el texto ya está normalizado: sin tildes ni guiones).
 const OPTIONAL_RE =
-  /\b(deseable|deseables|valorable|valorables|se valora|valoraremos|valorara|plus|nice to have|preferible|preferiblemente|preferente|bonus|ideal|opcional|sera un plus)\b/
+  /\b(deseable|deseables|valorable|valorables|se valora|valoraremos|valorara|plus|preferible|preferiblemente|preferente|ideal|opcional|sera un plus|nice to have|nice to haves|good to have|preferred|bonus|bonus points|desirable|optional|would be great|extra points|is an advantage|advantageous)\b/
 const MANDATORY_RE =
-  /\b(imprescindible|imprescindibles|obligatorio|obligatorios|requisito|requisitos|requerido|requeridos|requerimos|necesario|necesaria|indispensable|must|required|requirements|minimo|minima|buscamos|debes|exigimos)\b/
+  /\b(imprescindible|imprescindibles|obligatorio|obligatorios|requisito|requisitos|requerido|requeridos|requerimos|necesario|necesaria|indispensable|minimo|minima|buscamos|debes|exigimos|must|must have|must haves|required|requirements|requirement|mandatory|minimum|essential|qualifications|what you need|what you ll need|you have|you bring|looking for)\b/
 
 /** Secciones que no son requisitos: lo que ofrece la empresa. */
 const IGNORE_RE =
-  /\b(ofrecemos|te ofrecemos|beneficios|we offer|benefits|perks|condiciones|salario|sobre nosotros|about us|quienes somos)\b/
+  /\b(ofrecemos|te ofrecemos|beneficios|condiciones|salario|sobre nosotros|quienes somos|we offer|what we offer|benefits|perks|compensation|salary|about us|who we are|why join us|why join)\b/
 
-const YEARS_RE = /(\d{1,2})\s*\+?\s*(?:o mas\s+)?(?:anos|ano|years|year)\b/
+const YEARS_RE = /(\d{1,2})\s*\+?\s*(?:o mas\s+|or more\s+)?(?:anos|ano|years|year|yrs)\b/
 
 export const GENERAL_EXPERIENCE_ID = 'experiencia-general'
 
 export const GENERAL_EXPERIENCE_SKILL: Skill = {
   id: GENERAL_EXPERIENCE_ID,
   label: 'Experiencia profesional',
+  labelEn: 'Professional experience',
   category: 'experiencia',
   aliases: [],
 }

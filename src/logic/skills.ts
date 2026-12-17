@@ -3,14 +3,16 @@ import type { Category, Skill } from './types'
 /**
  * Diccionario de habilidades. Cada habilidad tiene sus sinónimos o formas
  * de escribirla. Se buscan como palabras completas, sin distinguir
- * mayúsculas ni tildes. Para añadir una nueva, agrégala aquí o desde la app
+ * mayúsculas ni tildes. Incluye sinónimos en español e inglés.
+ * El 5.º argumento es el nombre en inglés, si cambia. Para añadir una nueva, agrégala aquí o desde la app
  * (las que añadas en la app se guardan en tu navegador).
  */
-const s = (id: string, label: string, category: Category, aliases: string[]): Skill => ({
+const s = (id: string, label: string, category: Category, aliases: string[], labelEn?: string): Skill => ({
   id,
   label,
+  labelEn,
   category,
-  aliases: [label, ...aliases],
+  aliases: [label, ...(labelEn ? [labelEn] : []), ...aliases],
 })
 
 export const BASE_SKILLS: Skill[] = [
@@ -41,8 +43,8 @@ export const BASE_SKILLS: Skill[] = [
   s('tailwind', 'Tailwind CSS', 'frontend', ['tailwind', 'tailwindcss']),
   s('bootstrap', 'Bootstrap', 'frontend', []),
   s('redux', 'Redux', 'frontend', ['zustand', 'pinia', 'vuex', 'ngrx']),
-  s('responsive', 'Diseño responsive', 'frontend', ['responsive', 'responsive design', 'mobile first']),
-  s('accesibilidad', 'Accesibilidad web', 'frontend', ['accesibilidad', 'a11y', 'wcag']),
+  s('responsive', 'Diseño responsive', 'frontend', ['responsive', 'mobile first'], 'Responsive design'),
+  s('accesibilidad', 'Accesibilidad web', 'frontend', ['accesibilidad', 'a11y', 'wcag', 'accessibility'], 'Web accessibility'),
   s('react-native', 'React Native', 'frontend', ['reactnative']),
   s('flutter', 'Flutter', 'frontend', ['dart']),
 
@@ -55,13 +57,13 @@ export const BASE_SKILLS: Skill[] = [
   s('spring', 'Spring Boot', 'backend', ['spring', 'springboot']),
   s('laravel', 'Laravel', 'backend', ['symfony']),
   s('dotnet', '.NET', 'backend', ['dotnet', '.net core', 'asp.net', 'net core']),
-  s('api-rest', 'APIs REST', 'backend', ['api rest', 'apis rest', 'rest api', 'rest apis', 'restful', 'api restful']),
+  s('api-rest', 'APIs REST', 'backend', ['api rest', 'apis rest', 'rest api', 'restful', 'api restful'], 'REST APIs'),
   s('graphql', 'GraphQL', 'backend', []),
-  s('microservicios', 'Microservicios', 'backend', ['microservicios', 'microservices', 'microservice']),
+  s('microservicios', 'Microservicios', 'backend', ['microservice'], 'Microservices'),
   s('websockets', 'WebSockets', 'backend', ['websocket', 'socket.io']),
 
   // Datos
-  s('sql', 'SQL', 'datos', ['bases de datos relacionales', 'base de datos relacional']),
+  s('sql', 'SQL', 'datos', ['bases de datos relacionales', 'base de datos relacional', 'relational databases', 'relational database']),
   s('mysql', 'MySQL', 'datos', ['mariadb']),
   s('postgresql', 'PostgreSQL', 'datos', ['postgres']),
   s('mongodb', 'MongoDB', 'datos', ['mongo', 'mongoose']),
@@ -71,56 +73,59 @@ export const BASE_SKILLS: Skill[] = [
   s('firebase', 'Firebase', 'datos', ['firestore', 'supabase']),
   s('orm', 'ORM', 'datos', ['prisma', 'typeorm', 'sequelize', 'hibernate', 'eloquent']),
   s('power-bi', 'Power BI', 'datos', ['powerbi', 'tableau']),
-  s('excel', 'Excel', 'herramienta', ['microsoft excel', 'hojas de calculo']),
-  s('machine-learning', 'Machine Learning', 'datos', ['aprendizaje automatico', 'ml', 'scikit-learn', 'tensorflow', 'pytorch']),
+  s('excel', 'Excel', 'herramienta', ['microsoft excel', 'hojas de calculo', 'spreadsheets']),
+  s('machine-learning', 'Machine Learning', 'datos', ['aprendizaje automatico', 'ml', 'scikit-learn', 'tensorflow', 'pytorch', 'deep learning']),
   s('pandas', 'Pandas', 'datos', ['numpy']),
 
   // DevOps / cloud
-  s('git', 'Git', 'devops', ['github', 'gitlab', 'bitbucket', 'control de versiones']),
+  s('git', 'Git', 'devops', ['github', 'gitlab', 'bitbucket', 'control de versiones', 'version control']),
   s('docker', 'Docker', 'devops', ['contenedores', 'containers', 'docker compose']),
   s('kubernetes', 'Kubernetes', 'devops', ['k8s']),
   s('aws', 'AWS', 'devops', ['amazon web services', 'ec2', 's3', 'lambda']),
   s('azure', 'Azure', 'devops', ['microsoft azure']),
   s('gcp', 'Google Cloud', 'devops', ['gcp', 'google cloud platform']),
-  s('ci-cd', 'CI/CD', 'devops', ['ci cd', 'integracion continua', 'despliegue continuo', 'github actions', 'gitlab ci', 'jenkins']),
+  s('ci-cd', 'CI/CD', 'devops', ['ci cd', 'integracion continua', 'despliegue continuo', 'continuous integration', 'continuous delivery', 'continuous deployment', 'github actions', 'gitlab ci', 'jenkins']),
   s('linux', 'Linux', 'devops', ['ubuntu', 'bash', 'shell scripting']),
-  s('terraform', 'Terraform', 'devops', ['infraestructura como codigo', 'iac']),
+  s('terraform', 'Terraform', 'devops', ['infraestructura como codigo', 'infrastructure as code', 'iac']),
 
   // Testing y herramientas
-  s('testing', 'Testing', 'herramienta', ['tests unitarios', 'pruebas unitarias', 'unit testing', 'unit tests', 'tdd', 'jest', 'vitest', 'junit', 'pytest']),
-  s('e2e', 'Tests end-to-end', 'herramienta', ['e2e', 'cypress', 'playwright', 'selenium']),
-  s('figma', 'Figma', 'herramienta', ['adobe xd', 'sketch']),
+  s('testing', 'Testing', 'herramienta', ['tests unitarios', 'pruebas unitarias', 'unit testing', 'unit tests', 'automated tests', 'automated testing', 'tdd', 'jest', 'vitest', 'junit', 'pytest']),
+  s('e2e', 'Tests end-to-end', 'herramienta', ['e2e', 'end to end', 'cypress', 'playwright', 'selenium'], 'End-to-end tests'),
+  s('figma', 'Figma', 'herramienta', ['adobe xd']),
   s('jira', 'Jira', 'herramienta', ['confluence', 'trello']),
   s('webpack', 'Vite / Webpack', 'herramienta', ['webpack', 'vite']),
-  s('seo', 'SEO', 'herramienta', ['posicionamiento web']),
+  s('seo', 'SEO', 'herramienta', ['posicionamiento web', 'search engine optimization']),
 
   // Metodologías
-  s('agile', 'Metodologías ágiles', 'metodologia', ['agile', 'agil', 'agiles', 'metodologias agiles', 'metodologia agil']),
+  s('agile', 'Metodologías ágiles', 'metodologia', ['agile', 'agil', 'agiles', 'metodologia agil', 'agile methodology'], 'Agile methodologies'),
   s('scrum', 'Scrum', 'metodologia', ['sprints', 'sprint']),
   s('kanban', 'Kanban', 'metodologia', []),
-  s('clean-code', 'Buenas prácticas de código', 'metodologia', ['clean code', 'solid', 'patrones de diseno', 'design patterns', 'code review', 'revision de codigo']),
-  s('arquitectura', 'Arquitectura de software', 'metodologia', ['arquitectura limpia', 'clean architecture', 'arquitectura hexagonal', 'ddd']),
+  s('clean-code', 'Buenas prácticas de código', 'metodologia', ['clean code', 'solid', 'patrones de diseno', 'design patterns', 'code review', 'code reviews', 'revision de codigo', 'best practices', 'buenas practicas'], 'Clean code practices'),
+  s('arquitectura', 'Arquitectura de software', 'metodologia', ['arquitectura limpia', 'clean architecture', 'arquitectura hexagonal', 'hexagonal architecture', 'ddd', 'system design'], 'Software architecture'),
 
   // Idiomas
-  s('ingles', 'Inglés', 'idioma', ['ingles', 'english', 'ingles b2', 'ingles c1', 'ingles avanzado', 'ingles intermedio']),
-  s('frances', 'Francés', 'idioma', ['frances', 'french']),
-  s('aleman', 'Alemán', 'idioma', ['aleman', 'german']),
-  s('portugues', 'Portugués', 'idioma', ['portugues', 'portuguese']),
+  s('ingles', 'Inglés', 'idioma', ['ingles'], 'English'),
+  s('espanol', 'Español', 'idioma', ['espanol', 'castellano'], 'Spanish'),
+  s('frances', 'Francés', 'idioma', ['frances'], 'French'),
+  s('aleman', 'Alemán', 'idioma', ['aleman'], 'German'),
+  s('portugues', 'Portugués', 'idioma', ['portugues'], 'Portuguese'),
 
   // Habilidades blandas
-  s('trabajo-equipo', 'Trabajo en equipo', 'blanda', ['trabajo en equipo', 'teamwork', 'colaboracion', 'colaborativo', 'team player']),
-  s('comunicacion', 'Comunicación', 'blanda', ['comunicacion', 'comunicativo', 'communication skills', 'habilidades comunicativas']),
-  s('liderazgo', 'Liderazgo', 'blanda', ['liderazgo', 'lider tecnico', 'tech lead', 'leadership', 'liderar']),
-  s('proactividad', 'Proactividad', 'blanda', ['proactivo', 'proactiva', 'proactividad', 'iniciativa', 'autonomia', 'autonomo', 'autonoma']),
-  s('resolucion-problemas', 'Resolución de problemas', 'blanda', ['resolucion de problemas', 'problem solving', 'pensamiento analitico', 'capacidad analitica']),
-  s('atencion-cliente', 'Atención al cliente', 'blanda', ['atencion al cliente', 'customer service', 'trato con clientes']),
+  s('trabajo-equipo', 'Trabajo en equipo', 'blanda', ['colaboracion', 'colaborativo', 'team player', 'collaboration', 'collaborative', 'cross functional'], 'Teamwork'),
+  s('comunicacion', 'Comunicación', 'blanda', ['comunicativo', 'comunicativa', 'habilidades comunicativas', 'communication skills', 'communicator'], 'Communication'),
+  s('liderazgo', 'Liderazgo', 'blanda', ['lider tecnico', 'tech lead', 'liderar', 'mentoring', 'mentorship', 'team lead'], 'Leadership'),
+  s('proactividad', 'Proactividad', 'blanda', ['proactivo', 'proactiva', 'iniciativa', 'autonomia', 'autonomo', 'autonoma', 'proactive', 'self starter', 'self motivated', 'ownership', 'autonomous'], 'Proactivity'),
+  s('resolucion-problemas', 'Resolución de problemas', 'blanda', ['pensamiento analitico', 'capacidad analitica', 'problem solver', 'analytical skills', 'analytical thinking'], 'Problem solving'),
+  s('atencion-cliente', 'Atención al cliente', 'blanda', ['trato con clientes', 'customer support', 'client facing'], 'Customer service'),
 
   // Formación
   s('titulo-informatica', 'Titulación en informática', 'otro', [
     'ingenieria informatica', 'ingenieria de sistemas', 'ingeniero de sistemas', 'ingeniero informatico',
     'ingenieria de software', 'ciencias de la computacion', 'computer science', 'grado en informatica',
     'tecnico en desarrollo', 'tecnologo en desarrollo', 'desarrollo de aplicaciones web', 'daw', 'dam',
-  ]),
+    'computer engineering', 'software engineering degree', 'degree in computer science', 'bachelor in computer science',
+    'bachelor s degree in computer science', 'cs degree',
+  ], 'Computer science degree'),
 ]
 
 const STORAGE_KEY = 'cv-match:custom-skills'
@@ -148,18 +153,4 @@ export function getAllSkills(): Skill[] {
   const custom = loadCustomSkills()
   const customIds = new Set(custom.map((sk) => sk.id))
   return [...BASE_SKILLS.filter((sk) => !customIds.has(sk.id)), ...custom]
-}
-
-export const CATEGORY_LABELS: Record<Category, string> = {
-  lenguaje: 'Lenguaje',
-  frontend: 'Frontend',
-  backend: 'Backend',
-  datos: 'Datos',
-  devops: 'DevOps / Cloud',
-  herramienta: 'Herramienta',
-  metodologia: 'Metodología',
-  idioma: 'Idioma',
-  blanda: 'Habilidad blanda',
-  experiencia: 'Experiencia',
-  otro: 'Formación / otro',
 }

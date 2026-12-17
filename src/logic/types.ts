@@ -13,9 +13,18 @@ export type Category =
   | 'experiencia'
   | 'otro'
 
+/** Texto traducible: clave de i18n y sus parámetros. */
+export interface Msg {
+  key: string
+  params?: Record<string, string | number>
+}
+
 export interface Skill {
   id: string
+  /** Nombre en español. */
   label: string
+  /** Nombre en inglés, si es distinto. */
+  labelEn?: string
   category: Category
   /** Formas de escribirla. Se normalizan (minúsculas, sin tildes) antes de buscar. */
   aliases: string[]
@@ -39,6 +48,8 @@ export interface MatchResult {
   foundInCv: boolean
   /** Frase del CV que lo demuestra. */
   evidence?: string
+  /** Años de experiencia calculados del CV (solo para la experiencia general). */
+  cvYears?: number
   /** Nivel de idioma que aparece en el CV, si se detecta. */
   cvLevel?: string
   /** Puntuación 0..1 usando solo el CV. */
@@ -46,7 +57,7 @@ export interface MatchResult {
 }
 
 export interface QuestionOption {
-  label: string
+  label: Msg
   score: number
 }
 
@@ -54,7 +65,9 @@ export interface Question {
   /** Igual al id del requisito: una pregunta por requisito como máximo. */
   id: string
   kind: 'skill' | 'years'
-  text: string
+  /** Habilidad por la que se pregunta: su nombre se traduce al mostrarla. */
+  skill: Skill
+  text: Msg
   options: QuestionOption[]
 }
 

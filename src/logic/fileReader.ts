@@ -1,3 +1,12 @@
+/** Error con una clave de i18n en lugar de un texto fijo. */
+export class FileReadError extends Error {
+  readonly key: string
+  constructor(key: string) {
+    super(key)
+    this.key = key
+  }
+}
+
 /** Extrae el texto de un CV en PDF, DOCX o TXT, todo dentro del navegador. */
 export async function extractTextFromFile(file: File): Promise<string> {
   const name = file.name.toLowerCase()
@@ -6,7 +15,7 @@ export async function extractTextFromFile(file: File): Promise<string> {
   if (name.endsWith('.docx')) return readDocx(file)
   if (name.endsWith('.txt') || name.endsWith('.md')) return file.text()
 
-  throw new Error('Formato no soportado. Usa PDF, DOCX o TXT.')
+  throw new FileReadError('input.errors.unsupported')
 }
 
 async function readPdf(file: File): Promise<string> {
@@ -27,7 +36,7 @@ async function readPdf(file: File): Promise<string> {
     pages.push(text)
   }
   const result = pages.join('\n').replace(/[ \t]+/g, ' ').trim()
-  if (!result) throw new Error('El PDF no tiene texto seleccionable (puede ser una imagen escaneada). Pega el texto a mano.')
+  if (!result) throw new FileReadError('input.errors.scannedPdf')
   return result
 }
 
